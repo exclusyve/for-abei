@@ -1,0 +1,2451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kelas 2-A // Beibei</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg: #17120e;
+      --wood-dark: #2c1e16;
+      --wood-mid: #4a3122;
+      --wood-light: #7c5236;
+      --cream: #f4e8d4;
+      --ink: #211610;
+      --teal: #34786c;
+      --teal-hi: #449688;
+      --amber: #d99543;
+      --amber-hi: #eba854;
+      --pixel: "Silkscreen", monospace;
+      --body: "Nunito", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, #271b14 0%, #140e0b 78%);
+      color: var(--cream);
+      font-family: var(--body);
+      user-select: none;
+    }
+
+    /* =====================================================
+       OPENING: PIXEL SMARTPHONE LOCKSCREEN (06:45)
+       ===================================================== */
+    .phone-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: radial-gradient(circle at 50% 35%, #302219 0%, #120d0a 80%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    .phone-screen.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .phone-shell {
+      width: min(350px, 92vw);
+      background: #231d1b;
+      border: 4px solid #0e0a09;
+      border-radius: 26px;
+      padding: 14px 12px 18px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.78), inset 0 0 0 3px #3d332f;
+    }
+
+    .phone-speaker {
+      width: 58px;
+      height: 5px;
+      background: #0f0c0b;
+      border-radius: 99px;
+      margin: 0 auto 12px;
+    }
+
+    .phone-display {
+      background: linear-gradient(180deg, #3c2b23 0%, #5c3e2e 38%, #8f5e3e 72%, #c98c53 100%);
+      border: 3px solid #120d0a;
+      border-radius: 14px;
+      padding: 16px 14px 15px;
+      box-shadow: inset 0 0 24px rgba(18, 12, 8, 0.35);
+    }
+
+    .phone-status {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--pixel);
+      font-size: 9px;
+      color: rgba(244, 232, 212, 0.85);
+      margin-bottom: 14px;
+    }
+
+    .phone-clock {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .phone-time {
+      font-family: var(--pixel);
+      font-size: 32px;
+      color: #fff6e6;
+      text-shadow: 0 3px 0 #2b1a12;
+      letter-spacing: 0.04em;
+    }
+
+    .phone-date {
+      font-family: var(--pixel);
+      font-size: 9px;
+      color: #f4dec0;
+      margin-top: 3px;
+    }
+
+    .phone-notif {
+      background: rgba(244, 232, 212, 0.94);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 0 var(--ink);
+    }
+
+    .phone-notif-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--pixel);
+      font-size: 8.5px;
+      color: #7c492c;
+      margin-bottom: 4px;
+    }
+
+    .phone-notif-msg {
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .lock-panel {
+      background: rgba(28, 19, 14, 0.88);
+      border: 2.5px solid #120c09;
+      border-radius: 11px;
+      padding: 12px;
+    }
+
+    .lock-label {
+      font-family: var(--pixel);
+      font-size: 9px;
+      color: #f0cf9e;
+      margin-bottom: 7px;
+      display: block;
+    }
+
+    .lock-form {
+      display: flex;
+      gap: 6px;
+    }
+
+    .lock-input {
+      flex: 1;
+      min-width: 0;
+      background: var(--cream);
+      color: var(--ink);
+      border: 2.5px solid #120c09;
+      border-radius: 7px;
+      padding: 8px 9px;
+      font-family: var(--pixel);
+      font-size: 11px;
+      outline: none;
+    }
+
+    .lock-input:focus {
+      background: #fffdf8;
+      border-color: var(--amber);
+    }
+
+    .lock-btn {
+      background: var(--amber);
+      color: var(--ink);
+      border: 2.5px solid #120c09;
+      border-radius: 7px;
+      padding: 8px 11px;
+      font-family: var(--pixel);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #120c09;
+    }
+
+    .lock-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #120c09;
+    }
+
+    .lock-hint {
+      margin-top: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #dec7a8;
+    }
+
+    .lock-err {
+      min-height: 16px;
+      margin-top: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #ff9c8a;
+    }
+
+    .phone-credit {
+      margin-top: 12px;
+      text-align: center;
+      font-family: var(--pixel);
+      font-size: 8.5px;
+      color: rgba(244, 232, 212, 0.54);
+    }
+
+    .phone-shell.shake {
+      animation: phoneShake 0.35s ease;
+    }
+
+    @keyframes phoneShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    /* =====================================================
+       MAIN GAME LAYOUT
+       ===================================================== */
+    .game-shell {
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px 12px;
+      gap: 8px;
+    }
+
+    .top-bar {
+      width: min(880px, 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--wood-dark);
+      border: 3px solid #0f0a08;
+      border-radius: 10px;
+      padding: 7px 10px;
+      box-shadow: 0 4px 0 #0f0a08, inset 0 0 0 2px #523828;
+      z-index: 20;
+      flex-shrink: 0;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .clock-pill {
+      background: var(--cream);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-family: var(--pixel);
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    .room-label {
+      font-family: var(--pixel);
+      font-size: 10px;
+      color: #f0d7b5;
+      line-height: 1.3;
+    }
+
+    .room-label small {
+      display: block;
+      font-size: 8.5px;
+      color: #b79b7c;
+    }
+
+    .schedule-tabs {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .px-btn {
+      font-family: var(--pixel);
+      font-size: 9.5px;
+      color: var(--cream);
+      background: #422c20;
+      border: 2px solid #0f0a08;
+      border-radius: 6px;
+      padding: 5px 9px;
+      box-shadow: 0 3px 0 #0f0a08;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .px-btn:hover { background: #5a3c2b; }
+    .px-btn:active, .px-btn.active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #0f0a08;
+      background: var(--amber);
+      color: var(--ink);
+    }
+
+    .px-btn.btn-song.active {
+      background: var(--teal);
+      color: var(--cream);
+    }
+
+    /* Pixel Stage */
+    .stage-wrap {
+      flex: 1;
+      width: min(880px, 100%);
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .canvas-frame {
+      position: relative;
+      background: #1d140f;
+      border: 4px solid #0d0907;
+      border-radius: 12px;
+      padding: 6px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7), inset 0 0 0 3px #6b462e;
+      max-width: 100%;
+      max-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #gameCanvas {
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      border: 2px solid #160f0b;
+      border-radius: 5px;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    /* Bottom Row (Desktop: 3 columns) */
+    .bottom-area {
+      width: min(880px, 100%);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-areas: "dpad dlg btn";
+      gap: 10px;
+      align-items: stretch;
+      z-index: 20;
+      flex-shrink: 0;
+    }
+
+    .dpad {
+      grid-area: dpad;
+      display: grid;
+      grid-template-columns: repeat(3, 38px);
+      grid-template-rows: repeat(3, 38px);
+      gap: 4px;
+      background: var(--wood-dark);
+      border: 3px solid #0f0a08;
+      border-radius: 10px;
+      padding: 5px;
+      box-shadow: 0 4px 0 #0f0a08, inset 0 0 0 2px #4e3425;
+      align-self: end;
+    }
+
+    .d-btn {
+      background: #4e3527;
+      color: var(--cream);
+      border: 2px solid #0f0a08;
+      border-radius: 6px;
+      font-family: var(--pixel);
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 2px 0 #0f0a08;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+    }
+
+    .d-btn:active, .d-btn.down {
+      background: var(--amber);
+      color: var(--ink);
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 #0f0a08;
+    }
+
+    .d-mid {
+      background: #231812;
+      border-radius: 6px;
+      border: 1.5px solid #3c291e;
+    }
+
+    /* Dialogue Box */
+    .dialogue-box {
+      grid-area: dlg;
+      min-height: 132px;
+      background: var(--cream);
+      color: var(--ink);
+      border: 3px solid #0f0a08;
+      border-radius: 10px;
+      padding: 10px 13px;
+      box-shadow: 0 4px 0 #0f0a08, inset 0 0 0 2px #cbb492;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .dlg-photo {
+      width: 82px;
+      height: 82px;
+      flex-shrink: 0;
+      background: #2b1e16;
+      border: 2.5px solid var(--ink);
+      border-radius: 6px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .dlg-photo.show { display: block; }
+
+    .dlg-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .dlg-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 102px;
+    }
+
+    .dlg-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .dlg-speaker {
+      display: inline-block;
+      background: var(--wood-dark);
+      color: #f6e7cf;
+      font-family: var(--pixel);
+      font-size: 9.5px;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .dlg-speaker.is-aren {
+      background: #34786c;
+      color: #fffaf0;
+    }
+
+    .dlg-step {
+      font-family: var(--pixel);
+      font-size: 8.5px;
+      color: #7c5b40;
+    }
+
+    .dlg-text {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--ink);
+      user-select: text;
+    }
+
+    .dlg-foot {
+      margin-top: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dlg-tip {
+      font-family: var(--pixel);
+      font-size: 8.5px;
+      color: #75533a;
+    }
+
+    .inline-next-btn {
+      font-family: var(--pixel);
+      font-size: 9px;
+      background: var(--amber);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      padding: 4px 10px;
+      box-shadow: 0 2px 0 var(--ink);
+      cursor: pointer;
+      display: none;
+    }
+
+    .inline-next-btn.show {
+      display: inline-block;
+    }
+
+    .inline-next-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    /* Single Smart Context Action Button */
+    .smart-btn {
+      grid-area: btn;
+      width: 104px;
+      min-height: 132px;
+      background: #463327;
+      color: #b7a28c;
+      border: 3px solid #0f0a08;
+      border-radius: 10px;
+      box-shadow: 0 4px 0 #0f0a08, inset 0 0 0 2px #5c4334;
+      font-family: var(--pixel);
+      font-size: 10px;
+      line-height: 1.35;
+      padding: 8px 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      transition: background 0.16s ease, transform 0.08s ease;
+    }
+
+    .smart-btn .sb-icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .smart-btn .sb-sub {
+      font-size: 8px;
+      opacity: 0.85;
+    }
+
+    .smart-btn.ready {
+      background: var(--teal);
+      color: #fffaf0;
+      box-shadow: 0 4px 0 #0f0a08, inset 0 0 0 2px #54a89a;
+    }
+
+    .smart-btn.ready:hover {
+      background: var(--teal-hi);
+    }
+
+    .smart-btn.talking {
+      background: var(--amber);
+      color: var(--ink);
+      box-shadow: 0 4px 0 #0f0a08, inset 0 0 0 2px #f5c378;
+    }
+
+    .smart-btn.talking:hover {
+      background: var(--amber-hi);
+    }
+
+    .smart-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #0f0a08;
+    }
+
+    /* =====================================================
+       MOBILE HANDHELD LAYOUT
+       ===================================================== */
+    @media (max-width: 720px) {
+      .game-shell {
+        padding: 8px 10px 10px;
+        gap: 8px;
+      }
+
+      .top-bar {
+        padding: 6px 8px;
+        gap: 6px;
+      }
+
+      .px-btn {
+        font-size: 8.5px;
+        padding: 5px 7px;
+      }
+
+      .bottom-area {
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-areas:
+          "dlg dlg"
+          "dpad btn";
+        gap: 8px;
+        align-items: stretch;
+      }
+
+      .dialogue-box {
+        width: 100%;
+        min-height: 112px;
+        max-height: 158px;
+        overflow-y: auto;
+        padding: 10px 12px;
+        gap: 10px;
+        align-items: flex-start;
+      }
+
+      .dlg-main {
+        min-height: 90px;
+      }
+
+      .dlg-photo {
+        width: 64px;
+        height: 64px;
+        margin-top: 2px;
+      }
+
+      .dlg-text {
+        font-size: 13px;
+        line-height: 1.48;
+      }
+
+      .dlg-tip {
+        font-size: 8px;
+      }
+
+      .dpad {
+        grid-template-columns: repeat(3, 40px);
+        grid-template-rows: repeat(3, 40px);
+        gap: 4px;
+        padding: 5px;
+        align-self: center;
+      }
+
+      .d-btn {
+        font-size: 14px;
+      }
+
+      .smart-btn {
+        width: 100%;
+        min-height: 0;
+        height: 100%;
+        padding: 12px;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 11px;
+      }
+
+      .smart-btn .sb-icon {
+        font-size: 22px;
+      }
+
+      .smart-btn .sb-sub {
+        font-size: 8.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <audio id="songAudio" preload="auto"></audio>
+
+  <!-- Opening: Pixel Smartphone Lockscreen before going to school -->
+  <div class="phone-screen" id="phoneScreen">
+    <div class="phone-shell" id="phoneShell">
+      <div class="phone-speaker"></div>
+      <div class="phone-display">
+        <div class="phone-status">
+          <span>LTE 4G</span>
+          <span>BAT 94%</span>
+        </div>
+        <div class="phone-clock">
+          <div class="phone-time">06:45</div>
+          <div class="phone-date">SENIN // KELAS 2-A</div>
+        </div>
+        <div class="phone-notif">
+          <div class="phone-notif-top">
+            <span>ALARM SEKOLAH</span>
+            <span>BARUSAN</span>
+          </div>
+          <div class="phone-notif-msg">
+            bangun dek, hari ini ada jam musik, biologi, sama istirahat di kantin. buka hp dulu sebelum berangkat.
+          </div>
+        </div>
+        <div class="lock-panel">
+          <label class="lock-label" for="passInput">MASUKIN PASSWORD</label>
+          <form class="lock-form" id="lockForm">
+            <input type="text" class="lock-input" id="passInput" placeholder="ketik di sini..." autocomplete="off" />
+            <button type="submit" class="lock-btn">BUKA</button>
+          </form>
+          <div class="lock-hint">hint: username telegram lu</div>
+          <div class="lock-err" id="lockErr"></div>
+        </div>
+        <div class="phone-credit">made by @inzight</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Pixel Game -->
+  <div class="game-shell">
+    <header class="top-bar">
+      <div class="brand-group">
+        <span class="clock-pill" id="hudClock">08:00</span>
+        <div class="room-label">
+          <span id="hudPeriod">KELAS 2-A · MUSIK</span>
+          <small>made by @inzight</small>
+        </div>
+      </div>
+      <div class="schedule-tabs">
+        <button type="button" class="px-btn active" data-sched="0">1. musik</button>
+        <button type="button" class="px-btn" data-sched="1">2. biologi</button>
+        <button type="button" class="px-btn" data-sched="2">3. kantin</button>
+        <button type="button" class="px-btn btn-song" id="songBtn">♪ lovefool</button>
+      </div>
+    </header>
+
+    <div class="stage-wrap" id="stageWrap">
+      <div class="canvas-frame">
+        <canvas id="gameCanvas" width="320" height="224"></canvas>
+      </div>
+    </div>
+
+    <footer class="bottom-area">
+      <!-- D-Pad -->
+      <div class="dpad" aria-label="tombol jalan">
+        <div></div>
+        <button type="button" class="d-btn" data-dir="up" aria-label="atas">▲</button>
+        <div></div>
+        <button type="button" class="d-btn" data-dir="left" aria-label="kiri">◀</button>
+        <div class="d-mid"></div>
+        <button type="button" class="d-btn" data-dir="right" aria-label="kanan">▶</button>
+        <div></div>
+        <button type="button" class="d-btn" data-dir="down" aria-label="bawah">▼</button>
+        <div></div>
+      </div>
+
+      <!-- Clear RPG Dialogue Box -->
+      <div class="dialogue-box" id="dialogueBox">
+        <div class="dlg-photo" id="dlgPhoto">
+          <img id="dlgPhotoImg" alt="foto" />
+        </div>
+        <div class="dlg-main">
+          <div class="dlg-head">
+            <span class="dlg-speaker" id="dlgSpeaker">KELAS 2-A</span>
+            <span class="dlg-step" id="dlgStep"></span>
+          </div>
+          <div class="dlg-text" id="dlgText"></div>
+          <div class="dlg-foot">
+            <span class="dlg-tip" id="dlgTip">WASD / panah buat jalan, atau tap langsung orangnya</span>
+            <button type="button" class="inline-next-btn" id="inlineNextBtn"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Single Smart Action Button -->
+      <button type="button" class="smart-btn" id="smartBtn">
+        <span class="sb-icon" id="sbIcon">🚶</span>
+        <span id="sbLabel">DEKATI<br/>NPC</span>
+        <span class="sb-sub" id="sbSub">Tap / Space</span>
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    // Cozy Pixel School Day RPG for Beibei (@MELIORIlSM), made by @inzight
+
+    // =========================================================================
+    // 1. SMART PHOTO LOADER (album & cat)
+    // =========================================================================
+    const photos = { album: "", cat: "" };
+    function preloadPhoto(key, base) {
+      const exts = ["jpeg", "jpg", "png", "webp"];
+      let idx = 0;
+      function next() {
+        if (idx >= exts.length) return;
+        const img = new Image();
+        const src = `${base}.${exts[idx++]}`;
+        img.onload = () => { photos[key] = src; };
+        img.onerror = next;
+        img.src = src;
+      }
+      next();
+    }
+    preloadPhoto("album", "album");
+    preloadPhoto("cat", "cat");
+
+    // =========================================================================
+    // 2. RETRO AUDIO SFX + LOVEFOOL MUSIC PLAYER
+    // =========================================================================
+    let audioCtx = null;
+    const songAudio = document.getElementById("songAudio");
+    const songBtn = document.getElementById("songBtn");
+    let songPlaying = false;
+    let songMode = "none";
+    let synthTimer = null;
+    let chordStep = 0;
+
+    function getCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playBlip(freq = 540, dur = 0.045, type = "square", vol = 0.032) {
+      try {
+        const ctx = getCtx();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        g.gain.setValueAtTime(vol, now);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.01);
+      } catch (e) {}
+    }
+
+    function playSchoolBell() {
+      try {
+        const ctx = getCtx();
+        [659.25, 523.25, 587.33, 392.0].forEach((f, idx) => {
+          const t = ctx.currentTime + idx * 0.21;
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(f, t);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.065, t + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 0.48);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.52);
+        });
+      } catch (e) {}
+    }
+
+    // Playful upbeat fallback chords inspired by Lovefool (A major feel)
+    const CHORDS = [
+      [220.0, 277.18, 329.63, 440.0],
+      [185.0, 220.0, 277.18, 369.99],
+      [246.94, 293.66, 369.99, 440.0],
+      [164.81, 246.94, 329.63, 415.3]
+    ];
+
+    function startWarmSynth() {
+      const ctx = getCtx();
+      stopWarmSynth();
+      const hit = () => {
+        const ch = CHORDS[chordStep++ % CHORDS.length];
+        const now = ctx.currentTime;
+        ch.forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = i === 0 ? "triangle" : "sine";
+          osc.frequency.setValueAtTime(f, now);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(0.02, now + 0.05);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 1.05);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 1.1);
+        });
+      };
+      hit();
+      synthTimer = setInterval(hit, 1080);
+    }
+
+    function stopWarmSynth() {
+      if (synthTimer) { clearInterval(synthTimer); synthTimer = null; }
+    }
+
+    function fetchItunesLovefool() {
+      return new Promise((resolve) => {
+        const cb = "itLovefool_" + Math.floor(Math.random() * 1e6);
+        const timer = setTimeout(() => { delete window[cb]; resolve(null); }, 3500);
+        window[cb] = (res) => {
+          clearTimeout(timer);
+          delete window[cb];
+          if (sc.parentNode) sc.parentNode.removeChild(sc);
+          resolve(res && res.results && res.results[0] ? res.results[0].previewUrl : null);
+        };
+        const sc = document.createElement("script");
+        sc.src = "https://itunes.apple.com/search?term=lovefool+the+cardigans&entity=song&limit=1&callback=" + cb;
+        sc.onerror = () => { clearTimeout(timer); delete window[cb]; resolve(null); };
+        document.body.appendChild(sc);
+      });
+    }
+
+    function syncSongUI() {
+      songBtn.classList.toggle("active", songPlaying);
+      songBtn.textContent = songPlaying ? "♪ playing" : "♪ lovefool";
+    }
+
+    async function playLovefool() {
+      songPlaying = true;
+      syncSongUI();
+      if (songMode === "local" || songMode === "itunes") {
+        try { await songAudio.play(); return; } catch (e) {}
+      }
+      if (songMode === "synth") { startWarmSynth(); return; }
+      try {
+        songAudio.src = "lovefool.mp3";
+        songAudio.loop = true;
+        songAudio.volume = 0.7;
+        await songAudio.play();
+        songMode = "local";
+        return;
+      } catch (e) {}
+
+      const url = await fetchItunesLovefool();
+      if (url && songPlaying) {
+        try {
+          songAudio.src = url;
+          songAudio.loop = true;
+          songAudio.volume = 0.72;
+          await songAudio.play();
+          songMode = "itunes";
+          return;
+        } catch (e) {}
+      }
+      if (songPlaying) {
+        songMode = "synth";
+        startWarmSynth();
+      }
+    }
+
+    function pauseLovefool() {
+      songPlaying = false;
+      songAudio.pause();
+      stopWarmSynth();
+      syncSongUI();
+    }
+
+    songBtn.addEventListener("click", () => {
+      playBlip(620);
+      if (songPlaying) pauseLovefool();
+      else playLovefool();
+    });
+
+    // =========================================================================
+    // 3. PIXEL ART CHARACTER SPRITES
+    //    Beibei: Male character with RED hair, dark charcoal/cream hoodie, black backpack & pants
+    // =========================================================================
+    function makeSpriteCanvas(grid, palette, flipX = false) {
+      const h = grid.length;
+      const w = grid[0].length;
+      const c = document.createElement("canvas");
+      c.width = w;
+      c.height = h;
+      const g = c.getContext("2d");
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const ch = grid[y][x];
+          const col = palette[ch];
+          if (!col) continue;
+          g.fillStyle = col;
+          g.fillRect(flipX ? w - 1 - x : x, y, 1, 1);
+        }
+      }
+      return c;
+    }
+
+    const BEIBEI_PAL = {
+      O: "#141010", // crisp dark outline
+      H: "#b8322c", // vivid crimson-red hair base
+      h: "#dc5247", // red hair highlight
+      d: "#7a1d1a", // red hair shadow
+      S: "#f7cfa9", // warm skin
+      s: "#dca47d", // skin shadow
+      E: "#1e1718", // eye dark
+      W: "#ffffff", // eye glint / sneaker sole
+      G: "#dfd5c5", // warm cream-beige hoodie (pops nicely with red hair!)
+      g: "#f2eadc", // hoodie light
+      D: "#a89b88", // hoodie shadow / strings
+      B: "#202229", // black backpack & black pants
+      b: "#383c48", // backpack / pants highlight
+      K: "#30333b"  // sneaker dark
+    };
+
+    const PLAYER_SIDE_IDLE = [
+      "......OOOOOO........",
+      ".....OHHHHHhOO......",
+      "....OHhHHHHHHhO.....",
+      "...OHHHhHHHHHHHO....",
+      "..OHhHHHHHHHHHHhO...",
+      "..OHHHdHHHHHdHHHO...",
+      "...OHdOHdHddOHdO....",
+      "...OHOOSSSSSOOO.....",
+      "....OOSsWESSWO......",
+      "....OOSsWESSWO......",
+      ".....OOSSSSSSO......",
+      "....OODGGGGDOO......",
+      "...OBOOGgGDDGO......",
+      "..OBbOGgGGDDGGO.....",
+      "..OBBOGGGgGGGDO.....",
+      "..OBBOGGGGGGGDO.....",
+      "..OBBOGgGGGGGO......",
+      "..OBbOGgGGGDGO......",
+      "...OBODGDDDDGO......",
+      "...OOOSOBBBBO.......",
+      "....OOOBBbBBO.......",
+      "......OBBbBBO.......",
+      "......OBBBBBO.......",
+      "......OBBBBBO.......",
+      "......OKWOKWO.......",
+      "......OWWOWWO.......",
+      "......OOOOOOO......."
+    ];
+
+    const PLAYER_SIDE_STEP1 = [
+      "......OOOOOO........",
+      ".....OHHHHHhOO......",
+      "....OHhHHHHHHhO.....",
+      "...OHHHhHHHHHHHO....",
+      "..OHhHHHHHHHHHHhO...",
+      "..OHHHdHHHHHdHHHO...",
+      "...OHdOHdHddOHdO....",
+      "...OHOOSSSSSOOO.....",
+      "....OOSsWESSWO......",
+      "....OOSsWESSWO......",
+      ".....OOSSSSSSO......",
+      "....OODGGGGDOO......",
+      "...OBOOGgGDDGO......",
+      "..OBbOGgGGDDGGO.....",
+      "..OBBOGGGgGGGDO.....",
+      "..OBBOGGGGGGGDO.....",
+      "..OBBOGgGGGGGO......",
+      "..OBbODGGGGDGO......",
+      "...OBOOGDDDDGO......",
+      "...OOOOBBBBOS.......",
+      ".....OOBbBBBOO......",
+      ".....OBbOOBBBO......",
+      "....OBBO..OBBO......",
+      "....OBBO..OBBO......",
+      "....OKWO..OKWO......",
+      "....OWWO..OWWO......",
+      "....OOOO..OOOO......"
+    ];
+
+    const PLAYER_SIDE_STEP2 = [
+      "......OOOOOO........",
+      ".....OHHHHHhOO......",
+      "....OHhHHHHHHhO.....",
+      "...OHHHhHHHHHHHO....",
+      "..OHhHHHHHHHHHHhO...",
+      "..OHHHdHHHHHdHHHO...",
+      "...OHdOHdHddOHdO....",
+      "...OHOOSSSSSOOO.....",
+      "....OOSsWESSWO......",
+      "....OOSsWESSWO......",
+      ".....OOSSSSSSO......",
+      "....OODGGGGDOO......",
+      "...OBOOGgGDDGO......",
+      "..OBbOGgGGDDGGO.....",
+      "..OBBOGGGgGGGDO.....",
+      "..OBBOGGGGGGGDO.....",
+      "..OBBOGgGGGGGO......",
+      "..OBbOGgGGGDGO......",
+      "...OBODGDDDDGO......",
+      "...OOOSOBBBBO.......",
+      ".....OOBBBbBO.......",
+      "......OBOOBBO.......",
+      ".....OBBO.OBBO......",
+      ".....OKWO.OBBO......",
+      ".....OWWO.OKWO......",
+      ".....OOOO.OWWO......",
+      "..........OOOO......"
+    ];
+
+    const PLAYER_FRONT_IDLE = [
+      ".....OOOOOOOO.......",
+      "....OHhHHHHHhO......",
+      "...OHHHhHHHhHHO.....",
+      "..OHhHHHHHHHHHhO....",
+      "..OHHHHdHHdHHHHO....",
+      "..OHdHHOddOHHdHO....",
+      "...OHdOSSSSOdHO.....",
+      "...OOSWESSWESSO.....",
+      "...OOSWESSWESSO.....",
+      "....OOsSSSSsOO......",
+      "....OODGGGGDOO......",
+      "...OGgGDGGDGgGO.....",
+      "..OGgGGDGGDGGgGO....",
+      "..OGGOGgGGgGOGGO....",
+      "..OGGOGGGGGGOgGO....",
+      "..ODGOGDDDDGOGDO....",
+      "..ODGOGGGGGGOgDO....",
+      "..OSOOOGGGGOOOSO....",
+      "...OO.OBBBBO.OO.....",
+      "......OBbBbO........",
+      "......OBBOBO........",
+      "......OBBOBO........",
+      "......OBBOBO........",
+      "......OBBOBO........",
+      "......OKWOKWO.......",
+      "......OWWOWWO.......",
+      "......OOOOOOO......."
+    ];
+
+    const PLAYER_FRONT_STEP1 = [
+      ".....OOOOOOOO.......",
+      "....OHhHHHHHhO......",
+      "...OHHHhHHHhHHO.....",
+      "..OHhHHHHHHHHHhO....",
+      "..OHHHHdHHdHHHHO....",
+      "..OHdHHOddOHHdHO....",
+      "...OHdOSSSSOdHO.....",
+      "...OOSWESSWESSO.....",
+      "...OOSWESSWESSO.....",
+      "....OOsSSSSsOO......",
+      "....OODGGGGDOO......",
+      "...OGgGDGGDGgGO.....",
+      "..OGgGGDGGDGGgGO....",
+      "..OGGOGgGGgGOGGO....",
+      "..OGGOGGGGGGOgGO....",
+      "..OSGOGDDDDGOGDO....",
+      "...OOOGGGGGGOgDO....",
+      ".....OOGGGGOOOSO....",
+      "......OBBBBO.OO.....",
+      "......OBbBbO........",
+      "......OBBOBO........",
+      "......OBBOBO........",
+      "......OKWOBO........",
+      "......OWWOBO........",
+      "......OOOOKWO.......",
+      "..........OWWO......",
+      "..........OOOO......"
+    ];
+
+    const PLAYER_FRONT_STEP2 = [
+      ".....OOOOOOOO.......",
+      "....OHhHHHHHhO......",
+      "...OHHHhHHHhHHO.....",
+      "..OHhHHHHHHHHHhO....",
+      "..OHHHHdHHdHHHHO....",
+      "..OHdHHOddOHHdHO....",
+      "...OHdOSSSSOdHO.....",
+      "...OOSWESSWESSO.....",
+      "...OOSWESSWESSO.....",
+      "....OOsSSSSsOO......",
+      "....OODGGGGDOO......",
+      "...OGgGDGGDGgGO.....",
+      "..OGgGGDGGDGGgGO....",
+      "..OGGOGgGGgGOGGO....",
+      "..OGGOGGGGGGOgGO....",
+      "..ODGOGDDDDGOGSO....",
+      "..ODGOGGGGGGOOO.....",
+      "..OSOOOGGGGOO.......",
+      "...OO.OBBBBO........",
+      "......OBbBbO........",
+      "......OBBOBO........",
+      "......OBBOBO........",
+      "......OBBOKWO.......",
+      "......OBBOWWO.......",
+      "......OKWOOOO.......",
+      "......OWWO..........",
+      "......OOOO.........."
+    ];
+
+    const PLAYER_BACK_IDLE = [
+      ".....OOOOOOOO.......",
+      "....OHhHHHHHhO......",
+      "...OHHHhHHHhHHO.....",
+      "..OHhHHHHHHHHHhO....",
+      "..OHHHHHHHHHHHHO....",
+      "..OHHdHHHHHHdHHO....",
+      "...OHHdHHHHdHHO.....",
+      "...OHdddHHdddHO.....",
+      "....OOHHHHHHOO......",
+      "....OODDDDDDOO......",
+      "...OGgDGGGGDgGO.....",
+      "..OGgOOBBBBOOgGO....",
+      "..OGGOBbBBbBOGGO....",
+      "..OGGOBBBBBBOgGO....",
+      "..OGGOBbBBbBOGGO....",
+      "..ODGOBBBBBBOgDO....",
+      "..ODGOOBBBBOOGDO....",
+      "..OSOOODDDDOOOSO....",
+      "...OO.OBBBBO.OO.....",
+      "......OBbBbO........",
+      "......OBBOBO........",
+      "......OBBOBO........",
+      "......OBBOBO........",
+      "......OBBOBO........",
+      "......OKWOKWO.......",
+      "......OWWOWWO.......",
+      "......OOOOOOO......."
+    ];
+
+    const PLAYER_BACK_STEP1 = [
+      ".....OOOOOOOO.......",
+      "....OHhHHHHHhO......",
+      "...OHHHhHHHhHHO.....",
+      "..OHhHHHHHHHHHhO....",
+      "..OHHHHHHHHHHHHO....",
+      "..OHHdHHHHHHdHHO....",
+      "...OHHdHHHHdHHO.....",
+      "...OHdddHHdddHO.....",
+      "....OOHHHHHHOO......",
+      "....OODDDDDDOO......",
+      "...OGgDGGGGDgGO.....",
+      "..OGgOOBBBBOOgGO....",
+      "..OGGOBbBBbBOGGO....",
+      "..OGGOBBBBBBOgGO....",
+      "..OSGOBbBBbBOGGO....",
+      "...OOOBBBBBBOgDO....",
+      ".....OOBBBBOOGDO....",
+      "......ODDDDOOOSO....",
+      "......OBBBBO.OO.....",
+      "......OBbBbO........",
+      "......OBBOBO........",
+      "......OBBOBO........",
+      "......OKWOBO........",
+      "......OWWOBO........",
+      "......OOOOKWO.......",
+      "..........OWWO......",
+      "..........OOOO......"
+    ];
+
+    const PLAYER_BACK_STEP2 = [
+      ".....OOOOOOOO.......",
+      "....OHhHHHHHhO......",
+      "...OHHHhHHHhHHO.....",
+      "..OHhHHHHHHHHHhO....",
+      "..OHHHHHHHHHHHHO....",
+      "..OHHdHHHHHHdHHO....",
+      "...OHHdHHHHdHHO.....",
+      "...OHdddHHdddHO.....",
+      "....OOHHHHHHOO......",
+      "....OODDDDDDOO......",
+      "...OGgDGGGGDgGO.....",
+      "..OGgOOBBBBOOgGO....",
+      "..OGGOBbBBbBOGGO....",
+      "..OGGOBBBBBBOgGO....",
+      "..OGGOBbBBbBOGSO....",
+      "..ODGOBBBBBBOOO.....",
+      "..ODGOOBBBBOO.......",
+      "..OSOOODDDDO........",
+      "...OO.OBBBBO........",
+      "......OBbBbO........",
+      "......OBBOBO........",
+      "......OBBOBO........",
+      "......OBBOKWO.......",
+      "......OBBOWWO.......",
+      "......OKWOOOO.......",
+      "......OWWO..........",
+      "......OOOO.........."
+    ];
+
+    const playerSprites = {
+      down: [
+        makeSpriteCanvas(PLAYER_FRONT_IDLE, BEIBEI_PAL),
+        makeSpriteCanvas(PLAYER_FRONT_STEP1, BEIBEI_PAL),
+        makeSpriteCanvas(PLAYER_FRONT_IDLE, BEIBEI_PAL),
+        makeSpriteCanvas(PLAYER_FRONT_STEP2, BEIBEI_PAL)
+      ],
+      up: [
+        makeSpriteCanvas(PLAYER_BACK_IDLE, BEIBEI_PAL),
+        makeSpriteCanvas(PLAYER_BACK_STEP1, BEIBEI_PAL),
+        makeSpriteCanvas(PLAYER_BACK_IDLE, BEIBEI_PAL),
+        makeSpriteCanvas(PLAYER_BACK_STEP2, BEIBEI_PAL)
+      ],
+      right: [
+        makeSpriteCanvas(PLAYER_SIDE_IDLE, BEIBEI_PAL),
+        makeSpriteCanvas(PLAYER_SIDE_STEP1, BEIBEI_PAL),
+        makeSpriteCanvas(PLAYER_SIDE_IDLE, BEIBEI_PAL),
+        makeSpriteCanvas(PLAYER_SIDE_STEP2, BEIBEI_PAL)
+      ],
+      left: [
+        makeSpriteCanvas(PLAYER_SIDE_IDLE, BEIBEI_PAL, true),
+        makeSpriteCanvas(PLAYER_SIDE_STEP1, BEIBEI_PAL, true),
+        makeSpriteCanvas(PLAYER_SIDE_IDLE, BEIBEI_PAL, true),
+        makeSpriteCanvas(PLAYER_SIDE_STEP2, BEIBEI_PAL, true)
+      ]
+    };
+
+    const NPC_BASE_GRID = [
+      ".....OOOOOOOO.......",
+      "....OHhHHHHHhO......",
+      "...OHHHHHHHHHHO.....",
+      "..OHhHHHHHHHHHhO....",
+      "..OHHHdHHHHdHHHO....",
+      "...OHdOSSSSOdHO.....",
+      "...OOSWESSWESSO.....",
+      "...OOSWESSWESSO.....",
+      "....OOsSSSSsOO......",
+      "....OOCWWWWCOO......",
+      "...OTTTCRRCTTO......",
+      "..OTtTTCRRCTtTO.....",
+      "..OTTOOTTTTOOTTO....",
+      "..OTTOOTTTTOOTTO....",
+      "..ODTOOTTTTOOTDO....",
+      "..OSOOOTTTTOOOSO....",
+      "...OO.OPPPPO.OO.....",
+      "......OPPPPO........",
+      "......OPPOPO........",
+      "......OPPOPO........",
+      "......OPPOPO........",
+      "......OKWOKWO.......",
+      "......OOOOOOO......."
+    ];
+
+    function makeNpcSprite(colors) {
+      return makeSpriteCanvas(NPC_BASE_GRID, {
+        O: "#17110e",
+        H: colors.hair,
+        h: colors.hairHi,
+        d: colors.hairDark,
+        S: "#f7cfa9",
+        s: "#dca47d",
+        E: "#1e1718",
+        W: "#ffffff",
+        C: colors.collar || "#f4ede0",
+        R: colors.tie,
+        T: colors.top,
+        t: colors.topHi,
+        D: colors.topDark,
+        P: colors.pants,
+        K: "#3b2a22"
+      });
+    }
+
+    const npcSprites = {
+      aren: makeNpcSprite({
+        hair: "#a65836", hairHi: "#cc7a52", hairDark: "#6e341c",
+        top: "#224a46", topHi: "#326963", topDark: "#142e2c",
+        collar: "#1a2024", tie: "#d99543", pants: "#1c1f24"
+      }),
+      musicTeacher: makeNpcSprite({
+        hair: "#4d2f21", hairHi: "#6e4734", hairDark: "#2e1a11",
+        top: "#8c3b35", topHi: "#ad4d46", topDark: "#632622",
+        tie: "#e3b356", pants: "#2b2524"
+      }),
+      bioTeacher: makeNpcSprite({
+        hair: "#242830", hairHi: "#3d4452", hairDark: "#14161c",
+        top: "#34695f", topHi: "#48877b", topDark: "#224740",
+        tie: "#c9853e", pants: "#2a2724"
+      }),
+      ibuKantin: makeNpcSprite({
+        hair: "#3b2820", hairHi: "#593e33", hairDark: "#211510",
+        top: "#c46c3e", topHi: "#de8557", topDark: "#8f4926",
+        collar: "#fff5e4", tie: "#f4e8d4", pants: "#3d2d25"
+      }),
+      mate1: makeNpcSprite({
+        hair: "#6e4229", hairHi: "#945f40", hairDark: "#472918",
+        top: "#5c4031", topHi: "#7a5845", topDark: "#3e2a1f",
+        tie: "#b8443d", pants: "#242933"
+      }),
+      mate2: makeNpcSprite({
+        hair: "#212126", hairHi: "#3b3b45", hairDark: "#111114",
+        top: "#2f475c", topHi: "#42617d", topDark: "#1e2e3d",
+        tie: "#d99543", pants: "#23262e"
+      }),
+      mate3: makeNpcSprite({
+        hair: "#a67144", hairHi: "#c7905f", hairDark: "#704929",
+        top: "#3e6650", topHi: "#548569", topDark: "#284535",
+        tie: "#c95349", pants: "#292422"
+      }),
+      mate4: makeNpcSprite({
+        hair: "#3b2a28", hairHi: "#59413e", hairDark: "#211615",
+        top: "#754b38", topHi: "#94644e", topDark: "#523325",
+        tie: "#4e9689", pants: "#22252b"
+      })
+    };
+
+    // =========================================================================
+    // 4. SCHEDULES & DIALOGUES (Lovefool + Calico Cat + Canteen w/ Abang Aren)
+    // =========================================================================
+    const SCHEDULES = [
+      {
+        id: 0,
+        map: "classroom",
+        clock: "08:00",
+        title: "KELAS 2-A · MUSIK",
+        spawn: { x: 100, y: 174, dir: "up" },
+        lightTint: "rgba(255, 224, 160, 0.16)",
+        introMsg: "jam pertama: musik. samperin pak guru di depan kelas buat dengerin materinya, atau ngobrol dulu sama temen sekelas.",
+        nextLabel: "Lanjut ke Biologi ▸",
+        npcs: [
+          {
+            id: "guru_musik",
+            name: "GURU MUSIK",
+            shortName: "GURU MUSIK",
+            sprite: "musicTeacher",
+            x: 158,
+            y: 66,
+            badge: "MUSIK",
+            photo: "album",
+            playSong: true,
+            mainQuest: true,
+            lines: [
+              "Selamat pagi, anak-anak. Hari ini saya ingin mengajak kalian mendengarkan salah satu lagu pop alternatif klasik dari tahun 1996, judulnya Lovefool milik The Cardigans.",
+              "Coba kalian perhatikan bagian intronya. Begitu musiknya masuk, temponya langsung terasa ringan, ceria, dan penuh energi. Jenis lagu yang sangat mudah membuat suasana ruangan jadi lebih hidup.",
+              "Melodi vokal dan aransemennya dibuat sangat playful dan manis. Meskipun liriknya sebenarnya bercerita soal seseorang yang sedang kasmaran berat, pembawaannya tetap terdengar jenaka dan tidak dibuat-buat.",
+              "Saya sering memakai lagu ini di kelas karena Lovefool adalah contoh yang bagus tentang bagaimana sebuah lagu bisa terdengar ekspresif dan gampang menempel di kepala sejak pertama kali didengar.",
+              "Jadi ingat ya, musik yang berkesan bisa datang dari energi yang tulus dan menyenangkan. Sekali diputar, rasanya seperti membawa mood bagus ke seluruh ruangan."
+            ]
+          },
+          {
+            id: "musik_mate1",
+            name: "RAKA",
+            shortName: "RAKA",
+            sprite: "mate1",
+            x: 138,
+            y: 112,
+            badge: "...",
+            lines: [
+              "lagu lovefool yang diputer pak guru asik banget ya, bikin pagi-pagi langsung melek.",
+              "eh maju gih ke depan, pak guru lagi jelasin materinya tuh."
+            ]
+          },
+          {
+            id: "musik_mate2",
+            name: "NADIA",
+            shortName: "NADIA",
+            sprite: "mate2",
+            x: 218,
+            y: 112,
+            badge: "...",
+            lines: [
+              "nadanya catchy banget, kayaknya bakal kepikiran terus sampai pulang sekolah nanti."
+            ]
+          },
+          {
+            id: "musik_mate3",
+            name: "BIMA",
+            shortName: "BIMA",
+            sprite: "mate3",
+            x: 218,
+            y: 160,
+            badge: "...",
+            lines: [
+              "untung hari ini pak guru cuma bahas lagu, nggak disuruh maju nyanyi satu-satu."
+            ]
+          }
+        ]
+      },
+      {
+        id: 1,
+        map: "classroom",
+        clock: "10:30",
+        title: "KELAS 2-A · BIOLOGI",
+        spawn: { x: 100, y: 174, dir: "up" },
+        lightTint: "rgba(255, 212, 130, 0.22)",
+        introMsg: "jam kedua: biologi. samperin guru biologi di depan papan tulis buat dengerin materi hari ini.",
+        nextLabel: "Istirahat ke Kantin ▸",
+        npcs: [
+          {
+            id: "guru_bio",
+            name: "GURU BIOLOGI",
+            shortName: "GURU BIO",
+            sprite: "bioTeacher",
+            x: 158,
+            y: 66,
+            badge: "BIO",
+            photo: "cat",
+            mainQuest: true,
+            lines: [
+              "Baik anak-anak, sekarang kita masuk ke materi biologi hewan. Hari ini saya akan membahas salah satu pola warna kucing yang sangat unik, yaitu kucing belang tiga atau calico cat.",
+              "Dari penampilan luarnya, kucing belang tiga hampir selalu terlihat menggemaskan dengan perpaduan warna putih, oranye, dan hitam yang kontras. Namun jangan tertipu oleh tampangnya yang imut saja.",
+              "Dalam pengamatan perilaku, kucing belang tiga terkenal punya karakter yang cukup ekspresif, agak sassy, dan sedikit jual mahal di awal. Mereka punya energi yang besar dan sering kali bertingkah jahil untuk mencari perhatian.",
+              "Meski kadang terlihat usil atau seenaknya sendiri, sebenarnya kucing jenis ini sangat peka terhadap lingkungan dan suasana hati orang-orang di sekitarnya. Mereka sering menyadari detail kecil yang tidak disadari makhluk lain.",
+              "Dan satu hal yang paling menarik: begitu sudah merasa dekat dengan seseorang, kucing belang tiga akan diam-diam selalu mencari dan menjaga orang tersebut dengan caranya sendiri."
+            ]
+          },
+          {
+            id: "bio_mate1",
+            name: "DINA",
+            shortName: "DINA",
+            sprite: "mate4",
+            x: 138,
+            y: 160,
+            badge: "...",
+            lines: [
+              "kucing belang tiga tuh emang gemes banget, tapi bener sih kadang galak-galak lucu gitu."
+            ]
+          },
+          {
+            id: "bio_mate2",
+            name: "RAKA",
+            shortName: "RAKA",
+            sprite: "mate1",
+            x: 218,
+            y: 112,
+            badge: "...",
+            lines: [
+              "kucing di dekat gerbang sekolah ada yang belang tiga tuh, hobi banget gangguin orang lewat.",
+              "samperin guru di depan dulu sana buat materi lengkapnya."
+            ]
+          },
+          {
+            id: "bio_mate3",
+            name: "NADIA",
+            shortName: "NADIA",
+            sprite: "mate2",
+            x: 68,
+            y: 112,
+            badge: "...",
+            lines: [
+              "habis jam biologi ini langsung istirahat kan? udah laper nih, pengen ke kantin."
+            ]
+          }
+        ]
+      },
+      {
+        id: 2,
+        map: "canteen",
+        clock: "12:15",
+        title: "KANTIN SEKOLAH · ISTIRAHAT",
+        spawn: { x: 158, y: 192, dir: "up" },
+        lightTint: "rgba(246, 178, 96, 0.28)",
+        introMsg: "bel istirahat bunyi! lu sekarang di kantin sekolah. samperin abang aren di meja pojok kiri dekat jendela, atau ngobrol sama yang lain dulu.",
+        nextLabel: "Ulang dari Jam 1 ▸",
+        npcs: [
+          {
+            id: "aren",
+            name: "ABANG AREN",
+            shortName: "ABANG",
+            sprite: "aren",
+            x: 70,
+            y: 158,
+            talkRange: 52,
+            standTarget: { x: 112, y: 162 },
+            badge: "ABANG",
+            isAren: true,
+            mainQuest: true,
+            lines: [
+              "eh dek, sini duduk. akhirnya ketemu juga di kantin, abang udah nyimpenin tempat di pojok sini dari tadi.",
+              "abang tadi lagi inget-inget awal mpls dulu, lucu aja sih. pas baru masuk sekolah, adek kelihatan imut banget tapi masih agak tsundere sama jaim dikit kalau dipuji.",
+              "padahal energi adek gede banget, baru kenal sebentar aja udah gampang nyambung dan bikin suasana kelas jadi rame. buku catetan sama barang-barang adek juga selalu paling rapi sekelas.",
+              "cuma ya itu, makin ke sini adek malah makin hobi nge-bully abangnya sendiri. mana suka sekongkol lagi sama raka dan anak-anak lain pas jamkos, berasa punya komplotan khusus buat ngerjain abang.",
+              "tapi abang tahu kok di balik sifat jahilnya, adek sebenernya peduli dan peka banget. hal-hal kecil yang abang nggak cerita aja kadang adek bisa langsung sadar. makanya jangan lupa istirahat ya dek, nggak usah ngerasa bersalah kalau lagi capek.",
+              "udah ah, abisin dulu minumnya. habis ini mau jajan lagi apa ikut nyamperin anak-anak ke lapangan?"
+            ]
+          },
+          {
+            id: "ibu_kantin",
+            name: "IBU KANTIN",
+            shortName: "IBU KANTIN",
+            sprite: "ibuKantin",
+            x: 158,
+            y: 62,
+            talkRange: 50,
+            standTarget: { x: 158, y: 86 },
+            badge: "KANTIN",
+            lines: [
+              "eh nak beibei, mau pesan roti bakar apa es susu? masih anget baru keluar dari rak nih.",
+              "tadi abang kamu si aren udah pesan duluan, dia nungguin di meja pojok kiri dekat jendela tuh."
+            ]
+          },
+          {
+            id: "kantin_raka",
+            name: "RAKA",
+            shortName: "RAKA",
+            sprite: "mate1",
+            x: 222,
+            y: 102,
+            badge: "...",
+            lines: [
+              "bei, nanti pas jamkos kita kerjain abang lu lagi yuk, mukanya kalau lagi pasrah lucu banget haha.",
+              "eh samperin dulu gih abang lu di meja pojok kiri."
+            ]
+          },
+          {
+            id: "kantin_dina",
+            name: "DINA",
+            shortName: "DINA",
+            sprite: "mate4",
+            x: 248,
+            y: 162,
+            badge: "...",
+            lines: [
+              "bei, buku catetan lu kok bisa serapi itu sih? warnanya senada semua dari depan sampai belakang, ajarin nata dong."
+            ]
+          },
+          {
+            id: "kantin_bima",
+            name: "BIMA",
+            shortName: "BIMA",
+            sprite: "mate3",
+            x: 78,
+            y: 102,
+            badge: "...",
+            lines: [
+              "kantin siang ini adem banget ya. habis makan nanti anak-anak mau ngumpul di lapangan, ikut nggak bei?"
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 5. PIXEL ART MAPS (CLASSROOM 2-A & SCHOOL CANTEEN, 320 x 224)
+    // =========================================================================
+    const W = 320;
+    const H = 224;
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    ctx.imageSmoothingEnabled = false;
+
+    const CLASSROOM_SOLIDS = [
+      { x: 0, y: 0, w: 320, h: 58 },
+      { x: 0, y: 0, w: 20, h: 224 },
+      { x: 300, y: 0, w: 20, h: 224 },
+      { x: 0, y: 208, w: 320, h: 16 },
+      { x: 76, y: 58, w: 46, h: 18 },
+      { x: 46, y: 98, w: 42, h: 20 },
+      { x: 120, y: 98, w: 42, h: 20 },
+      { x: 198, y: 98, w: 42, h: 20 },
+      { x: 46, y: 146, w: 42, h: 20 },
+      { x: 120, y: 146, w: 42, h: 20 },
+      { x: 198, y: 146, w: 42, h: 20 },
+      { x: 274, y: 60, w: 26, h: 112 },
+      { x: 22, y: 184, w: 18, h: 20 },
+      { x: 278, y: 184, w: 20, h: 20 }
+    ];
+
+    const CANTEEN_SOLIDS = [
+      { x: 0, y: 0, w: 320, h: 58 },
+      { x: 0, y: 0, w: 20, h: 224 },
+      { x: 300, y: 0, w: 20, h: 224 },
+      { x: 0, y: 208, w: 320, h: 16 },
+      { x: 24, y: 52, w: 38, h: 28 },
+      { x: 96, y: 56, w: 126, h: 22 },
+      { x: 276, y: 58, w: 24, h: 112 },
+      { x: 38, y: 112, w: 66, h: 20 },
+      { x: 202, y: 112, w: 66, h: 20 },
+      { x: 38, y: 164, w: 66, h: 20 },
+      { x: 202, y: 164, w: 66, h: 20 },
+      { x: 22, y: 186, w: 16, h: 18 },
+      { x: 278, y: 186, w: 18, h: 18 }
+    ];
+
+    const roomCache = {};
+
+    function drawPixelRect(g, x, y, w, h, fill, stroke) {
+      g.fillStyle = fill;
+      g.fillRect(x, y, w, h);
+      if (stroke) {
+        g.strokeStyle = stroke;
+        g.lineWidth = 1;
+        g.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+      }
+    }
+
+    function drawPottedPlant(g, x, y) {
+      g.fillStyle = "rgba(26, 15, 10, 0.32)";
+      g.fillRect(x + 1, y + 14, 14, 5);
+      drawPixelRect(g, x + 3, y + 9, 10, 8, "#b85537", "#24140e");
+      drawPixelRect(g, x + 2, y + 8, 12, 3, "#cf6846", "#24140e");
+      [
+        [4, 2, 8, 6, "#2c5e3b"],
+        [2, 4, 12, 5, "#3d7a4c"],
+        [5, 1, 6, 4, "#67a863"],
+        [3, 5, 4, 3, "#549154"],
+        [9, 4, 4, 3, "#7dbf73"]
+      ].forEach(([lx, ly, lw, lh, col]) => {
+        g.fillStyle = col;
+        g.fillRect(x + lx, y + ly, lw, lh);
+      });
+      g.fillStyle = "#f7eed7";
+      g.fillRect(x + 6, y + 3, 2, 2);
+      g.fillRect(x + 10, y + 5, 2, 2);
+    }
+
+    function drawBaseShell(g, tint) {
+      for (let py = 54; py < H - 12; py += 10) {
+        g.fillStyle = (py / 10) % 2 === 0 ? "#9c6940" : "#916039";
+        g.fillRect(16, py, W - 32, 10);
+        g.fillStyle = "#ad784c";
+        g.fillRect(16, py + 1, W - 32, 1);
+        g.fillStyle = "#6e4628";
+        g.fillRect(16, py + 9, W - 32, 1);
+        const off = ((py / 10) * 37) % 52;
+        for (let px = 20 + off; px < W - 20; px += 52) {
+          g.fillStyle = "#6e4628";
+          g.fillRect(px, py, 1, 10);
+        }
+      }
+
+      g.fillStyle = "#c9ae8c";
+      g.fillRect(16, 10, W - 32, 46);
+      g.fillStyle = "#bc9f7d";
+      for (let by = 14; by < 42; by += 8) {
+        const bo = by % 16 === 0 ? 0 : 8;
+        for (let bx = 20 + bo; bx < W - 24; bx += 18) g.fillRect(bx, by, 12, 4);
+      }
+      drawPixelRect(g, 16, 42, W - 32, 14, "#6e472d", "#24160f");
+      g.fillStyle = "#8a5a3a";
+      g.fillRect(16, 43, W - 32, 2);
+      g.fillStyle = "rgba(28, 16, 10, 0.25)";
+      g.fillRect(16, 56, W - 32, 5);
+
+      drawPixelRect(g, 6, 10, 12, H - 20, "#5c3b26", "#1a100b");
+      [66, 114, 162].forEach((wy) => {
+        drawPixelRect(g, 8, wy, 10, 34, "#ffe9ad", "#24160f");
+        g.fillStyle = "#fff8de";
+        g.fillRect(10, wy + 2, 6, 14);
+        g.fillStyle = "#7a4e32";
+        g.fillRect(8, wy + 16, 10, 2);
+      });
+
+      [[18, 12], [20, 18], [24, 12], [292, 12], [286, 12], [290, 19], [282, 15]].forEach(([vx, vy]) => {
+        g.fillStyle = "#3b7546"; g.fillRect(vx, vy, 7, 6);
+        g.fillStyle = "#6ca862"; g.fillRect(vx + 1, vy + 1, 3, 3);
+      });
+
+      [68, 116, 164].forEach((wy) => {
+        for (let s = 0; s < 5; s++) {
+          g.fillStyle = tint;
+          g.fillRect(18, wy + s * 6, 62 - s * 3, 3);
+        }
+      });
+    }
+
+    function drawFrameBorder(g) {
+      g.strokeStyle = "#5c3b26";
+      g.lineWidth = 8;
+      g.strokeRect(4, 4, W - 8, H - 8);
+      g.strokeStyle = "#1c120c";
+      g.lineWidth = 2;
+      g.strokeRect(8, 8, W - 16, H - 16);
+    }
+
+    function drawStudentDesk(g, x, y, isSpecialSeat = false) {
+      g.fillStyle = "rgba(33, 19, 12, 0.28)";
+      g.fillRect(x + 2, y + 17, 40, 6);
+      drawPixelRect(g, x + 13, y + 15, 16, 6, "#5e3c28", "#21150f");
+      g.fillStyle = "#3a2519";
+      g.fillRect(x + 3, y + 13, 3, 7);
+      g.fillRect(x + 36, y + 13, 3, 7);
+      drawPixelRect(g, x, y, 42, 15, "#a66f45", "#24160f");
+      g.fillStyle = "#c28759";
+      g.fillRect(x + 2, y + 2, 38, 4);
+      g.fillStyle = "#7a4d2c";
+      g.fillRect(x + 2, y + 11, 38, 3);
+
+      if (isSpecialSeat) {
+        drawPixelRect(g, x + 6, y + 3, 12, 9, "#b8443d", "#1e120c");
+        g.fillStyle = "#f4e8d4"; g.fillRect(x + 16, y + 4, 2, 7);
+        drawPixelRect(g, x + 28, y + 3, 6, 8, "#d9ebe8", "#24160f");
+        g.fillStyle = "#d99543"; g.fillRect(x + 29, y + 6, 4, 4);
+        g.fillStyle = "#3e8c7f"; g.fillRect(x + 31, y + 1, 1, 4);
+      } else {
+        drawPixelRect(g, x + 10, y + 4, 14, 8, "#f2e6cf", "#2b1b12");
+        g.fillStyle = "#bba384"; g.fillRect(x + 17, y + 5, 1, 6);
+        g.fillStyle = "#d99543"; g.fillRect(x + 27, y + 6, 7, 2);
+      }
+    }
+
+    function drawCanteenTable(g, x, y, hasArenSnacks = false) {
+      g.fillStyle = "rgba(33, 19, 12, 0.28)";
+      g.fillRect(x + 2, y + 18, 64, 6);
+      drawPixelRect(g, x + 8, y - 5, 50, 5, "#6b432a", "#21150f");
+      drawPixelRect(g, x + 8, y + 18, 50, 5, "#6b432a", "#21150f");
+      drawPixelRect(g, x, y, 66, 18, "#ad7449", "#21140d");
+      g.fillStyle = "#c78b5c"; g.fillRect(x + 2, y + 2, 62, 4);
+      g.fillStyle = "#7a4c2a"; g.fillRect(x + 2, y + 14, 62, 3);
+      g.fillStyle = hasArenSnacks ? "#34786c" : "#b5523b";
+      g.fillRect(x + 24, y + 1, 18, 16);
+      g.fillStyle = "#f4e8d4";
+      g.fillRect(x + 26, y + 4, 14, 2);
+      g.fillRect(x + 26, y + 11, 14, 2);
+
+      drawPixelRect(g, x + 10, y + 4, 6, 8, "#d9ebe8", "#21140d");
+      g.fillStyle = "#5c351e"; g.fillRect(x + 11, y + 7, 4, 4);
+      drawPixelRect(g, x + 48, y + 5, 10, 7, "#f4e8d4", "#21140d");
+      g.fillStyle = "#c97a40"; g.fillRect(x + 50, y + 7, 6, 3);
+
+      if (hasArenSnacks) {
+        drawPixelRect(g, x + 30, y + 4, 6, 8, "#d9ebe8", "#21140d");
+        g.fillStyle = "#5c351e"; g.fillRect(x + 31, y + 7, 4, 4);
+      }
+    }
+
+    function buildRoomCanvas(schedIdx) {
+      const c = document.createElement("canvas");
+      c.width = W;
+      c.height = H;
+      const g = c.getContext("2d");
+      g.imageSmoothingEnabled = false;
+
+      const sch = SCHEDULES[schedIdx];
+      drawBaseShell(g, sch.lightTint);
+
+      if (sch.map === "classroom") {
+        drawPixelRect(g, 98, 178, 86, 22, "#b5523b", "#26150f");
+        drawPixelRect(g, 102, 181, 78, 16, "#d9a25f", "#5e3322");
+        for (let rx = 108; rx <= 170; rx += 12) {
+          g.fillStyle = "#34786c"; g.fillRect(rx, 187, 5, 4);
+        }
+
+        drawPixelRect(g, 106, 14, 114, 34, "#24544b", "#21140d");
+        g.strokeStyle = "#7c5032"; g.lineWidth = 2; g.strokeRect(107, 15, 112, 32);
+        drawPixelRect(g, 112, 46, 102, 4, "#8f5e3b", "#21140d");
+        g.fillStyle = "#f4e8d4"; g.fillRect(130, 45, 7, 2);
+
+        g.fillStyle = "rgba(244, 232, 212, 0.88)";
+        if (schedIdx === 0) {
+          g.fillRect(114, 24, 2, 10); g.fillRect(112, 32, 4, 3);
+          g.fillRect(122, 22, 2, 10); g.fillRect(120, 30, 4, 3);
+          g.fillRect(114, 23, 10, 2);
+          g.font = "bold 9px monospace"; g.fillText("MUSIK: LOVEFOOL", 130, 33);
+        } else {
+          // Cute tiny pixel cat ears on chalkboard
+          g.fillRect(116, 25, 8, 6);
+          g.fillRect(116, 23, 2, 2);
+          g.fillRect(122, 23, 2, 2);
+          g.font = "bold 9px monospace"; g.fillText("BIO: CALICO CAT", 132, 32);
+        }
+
+        drawPixelRect(g, 34, 17, 16, 16, "#f4e8d4", "#24160f");
+        g.fillStyle = "#24160f"; g.fillRect(42, 20, 1, 5); g.fillRect(42, 25, 4, 1);
+        g.fillStyle = "#b8443d"; g.fillRect(41, 24, 2, 2);
+
+        drawPixelRect(g, 60, 16, 28, 22, "#b58555", "#24160f");
+        g.fillStyle = "#f4e8d4"; g.fillRect(64, 20, 8, 10);
+        g.fillStyle = "#34786c"; g.fillRect(75, 19, 9, 8);
+        g.fillStyle = "#c95349"; g.fillRect(76, 29, 7, 6);
+
+        drawPixelRect(g, 236, 16, 32, 40, "#754b30", "#21140d");
+        drawPixelRect(g, 240, 20, 24, 16, "#c2d9d4", "#3b2416");
+        g.fillStyle = "#d9a24e"; g.fillRect(240, 39, 3, 5);
+
+        g.fillStyle = "rgba(28, 16, 10, 0.28)"; g.fillRect(78, 72, 44, 6);
+        drawPixelRect(g, 76, 56, 46, 18, "#8f5b38", "#21140d");
+        g.fillStyle = "#ad744c"; g.fillRect(78, 58, 42, 4);
+        drawPixelRect(g, 82, 59, 16, 9, "#36454a", "#17110e");
+        g.fillStyle = "#d99543"; g.fillRect(84, 62, 4, 4); g.fillRect(92, 62, 4, 4);
+        drawPixelRect(g, 104, 59, 13, 8, "#34786c", "#17110e");
+
+        drawStudentDesk(g, 46, 98, false);
+        drawStudentDesk(g, 120, 98, false);
+        drawStudentDesk(g, 198, 98, false);
+        drawStudentDesk(g, 46, 146, true);
+        drawStudentDesk(g, 120, 146, false);
+        drawStudentDesk(g, 198, 146, false);
+
+        drawPixelRect(g, 275, 60, 25, 52, "#6e462b", "#21140d");
+        const bookCols = ["#b8443d", "#34786c", "#d99543", "#3e5c78", "#f4e8d4"];
+        for (let sy = 65; sy <= 98; sy += 15) {
+          g.fillStyle = "#452a19"; g.fillRect(278, sy, 19, 11);
+          for (let bx = 0; bx < 5; bx++) {
+            g.fillStyle = bookCols[(bx + sy) % bookCols.length];
+            g.fillRect(279 + bx * 3 + (bx > 2 ? 1 : 0), sy + 2, 3, 9);
+          }
+        }
+        drawPixelRect(g, 275, 116, 25, 56, "#34786c", "#21140d");
+        for (let ly = 118; ly < 168; ly += 18) {
+          drawPixelRect(g, 278, ly, 19, 15, "#469184", "#1d423c");
+          g.fillStyle = "#f4e8d4"; g.fillRect(280, ly + 6, 3, 3);
+        }
+
+        drawPottedPlant(g, 23, 184);
+        drawPottedPlant(g, 279, 184);
+      } else {
+        // === COZY SCHOOL CANTEEN MAP ===
+        drawPixelRect(g, 134, 88, 48, 108, "#b5523b", "#26150f");
+        drawPixelRect(g, 138, 92, 40, 100, "#d9a25f", "#5e3322");
+        for (let ry = 100; ry <= 180; ry += 16) {
+          g.fillStyle = "#34786c"; g.fillRect(154, ry, 8, 5);
+        }
+
+        drawPixelRect(g, 106, 11, 104, 18, "#24544b", "#21140d");
+        g.strokeStyle = "#7c5032"; g.lineWidth = 2; g.strokeRect(107, 12, 102, 16);
+        g.fillStyle = "#f4e8d4";
+        g.font = "bold 8px monospace";
+        g.fillText("KANTIN SEKOLAH", 122, 23);
+
+        drawPixelRect(g, 26, 34, 34, 44, "#ba513a", "#21140d");
+        drawPixelRect(g, 30, 38, 26, 20, "#d9ebe8", "#21140d");
+        g.fillStyle = "#34786c"; g.fillRect(33, 44, 5, 11);
+        g.fillStyle = "#d99543"; g.fillRect(41, 44, 5, 11);
+        g.fillStyle = "#7a4228"; g.fillRect(49, 44, 5, 11);
+        g.fillStyle = "#f4e8d4"; g.fillRect(52, 63, 3, 9);
+
+        drawPixelRect(g, 226, 22, 46, 32, "#e3b768", "#21140d");
+        drawPixelRect(g, 230, 26, 38, 16, "#fff2c9", "#5c3b26");
+        [233, 244, 255].forEach((bx) => {
+          drawPixelRect(g, bx, 35, 8, 5, "#b86b35", "#3b2010");
+        });
+
+        drawPixelRect(g, 96, 62, 126, 18, "#34786c", "#1c120d");
+        drawPixelRect(g, 94, 58, 130, 7, "#9c673f", "#1c120d");
+        g.fillStyle = "#bf8252"; g.fillRect(96, 59, 126, 2);
+        drawPixelRect(g, 108, 59, 18, 5, "#f4e8d4", "#21140d");
+        drawPixelRect(g, 192, 58, 14, 6, "#d99543", "#21140d");
+
+        drawPixelRect(g, 276, 58, 24, 112, "#6e462b", "#21140d");
+        const snackCols = ["#c95349", "#d99543", "#34786c", "#f4e8d4", "#4b6d8a"];
+        for (let sy = 64; sy <= 152; sy += 20) {
+          g.fillStyle = "#452a19"; g.fillRect(279, sy, 18, 14);
+          for (let sx = 0; sx < 4; sx++) {
+            g.fillStyle = snackCols[(sx + sy) % snackCols.length];
+            g.fillRect(280 + sx * 4, sy + 4, 3, 9);
+          }
+        }
+
+        drawCanteenTable(g, 38, 112, false);
+        drawCanteenTable(g, 202, 112, false);
+        drawCanteenTable(g, 38, 164, true);
+        drawCanteenTable(g, 202, 164, false);
+
+        drawPottedPlant(g, 22, 186);
+        drawPottedPlant(g, 278, 186);
+      }
+
+      drawFrameBorder(g);
+      return c;
+    }
+
+    // =========================================================================
+    // 6. GAME ENGINE, MOVEMENT & CLEAN DIALOGUE SYSTEM
+    // =========================================================================
+    let currentSchedule = 0;
+    let gameStarted = false;
+    const finishedMain = new Set();
+
+    const player = {
+      x: 100,
+      y: 174,
+      w: 14,
+      h: 10,
+      dir: "up",
+      speed: 78,
+      walkTimer: 0,
+      moving: false,
+      targetWalk: null
+    };
+
+    const keys = { up: false, down: false, left: false, right: false };
+    let activeDialogue = null;
+
+    const hudClock = document.getElementById("hudClock");
+    const hudPeriod = document.getElementById("hudPeriod");
+    const schedBtns = Array.from(document.querySelectorAll("[data-sched]"));
+    const dialogueBox = document.getElementById("dialogueBox");
+    const dlgSpeaker = document.getElementById("dlgSpeaker");
+    const dlgStep = document.getElementById("dlgStep");
+    const dlgText = document.getElementById("dlgText");
+    const dlgTip = document.getElementById("dlgTip");
+    const dlgPhoto = document.getElementById("dlgPhoto");
+    const dlgPhotoImg = document.getElementById("dlgPhotoImg");
+    const inlineNextBtn = document.getElementById("inlineNextBtn");
+    const smartBtn = document.getElementById("smartBtn");
+    const sbIcon = document.getElementById("sbIcon");
+    const sbLabel = document.getElementById("sbLabel");
+    const sbSub = document.getElementById("sbSub");
+
+    function updateSmartButton(nearestNpc) {
+      if (activeDialogue) {
+        smartBtn.className = "smart-btn talking";
+        const isLast = activeDialogue.lineIdx >= activeDialogue.npc.lines.length - 1 && activeDialogue.doneTyping;
+        sbIcon.textContent = isLast ? "✓" : "▸";
+        sbLabel.innerHTML = isLast ? "SELESAI" : "LANJUT";
+        sbSub.textContent = "Tap / Space";
+        return;
+      }
+
+      if (nearestNpc) {
+        smartBtn.className = "smart-btn ready";
+        sbIcon.textContent = "💬";
+        sbLabel.innerHTML = `NGOBROL<br/>${nearestNpc.shortName}`;
+        sbSub.textContent = "Tap / Space";
+        return;
+      }
+
+      smartBtn.className = "smart-btn";
+      sbIcon.textContent = "🚶";
+      sbLabel.innerHTML = "DEKATI<br/>NPC";
+      sbSub.textContent = "jalan dulu";
+    }
+
+    function setIdleBox(msg, showNextScheduleBtn = false) {
+      activeDialogue = null;
+      const sch = SCHEDULES[currentSchedule];
+      dlgSpeaker.textContent = sch.map === "canteen" ? "KANTIN SEKOLAH" : "KELAS 2-A";
+      dlgSpeaker.classList.remove("is-aren");
+      dlgStep.textContent = "";
+      dlgText.textContent = msg || sch.introMsg;
+      dlgTip.textContent = "WASD / panah buat jalan, atau tap langsung orangnya";
+      dlgPhoto.classList.remove("show");
+      dialogueBox.scrollTop = 0;
+
+      if (showNextScheduleBtn || finishedMain.has(currentSchedule)) {
+        inlineNextBtn.textContent = sch.nextLabel;
+        inlineNextBtn.classList.add("show");
+      } else {
+        inlineNextBtn.classList.remove("show");
+      }
+      updateSmartButton(findNearestNpc());
+    }
+
+    function loadSchedule(idx, withBell = true) {
+      currentSchedule = idx;
+      if (!roomCache[idx]) roomCache[idx] = buildRoomCanvas(idx);
+      const sch = SCHEDULES[idx];
+
+      hudClock.textContent = sch.clock;
+      hudPeriod.textContent = sch.title;
+      schedBtns.forEach((b) => b.classList.toggle("active", Number(b.dataset.sched) === idx));
+
+      player.x = sch.spawn.x;
+      player.y = sch.spawn.y;
+      player.dir = sch.spawn.dir;
+      player.targetWalk = null;
+
+      setIdleBox(sch.introMsg, finishedMain.has(idx));
+      if (withBell) playSchoolBell();
+    }
+
+    function openDialogue(npc) {
+      playBlip(680, 0.05, "triangle", 0.06);
+      if (npc.playSong && !songPlaying) playLovefool();
+      activeDialogue = {
+        npc,
+        lineIdx: 0,
+        charIdx: 0,
+        doneTyping: false
+      };
+      inlineNextBtn.classList.remove("show");
+      dialogueBox.scrollTop = 0;
+      renderDialogueFrame();
+    }
+
+    function renderDialogueFrame() {
+      if (!activeDialogue) return;
+      const { npc, lineIdx } = activeDialogue;
+      const full = npc.lines[lineIdx];
+
+      dlgSpeaker.textContent = npc.name;
+      dlgSpeaker.classList.toggle("is-aren", !!npc.isAren);
+      dlgStep.textContent = `${lineIdx + 1}/${npc.lines.length}`;
+      dlgTip.textContent = "tap kotak ini atau tombol LANJUT";
+
+      if (npc.photo && photos[npc.photo]) {
+        dlgPhotoImg.src = photos[npc.photo];
+        dlgPhoto.classList.add("show");
+      } else {
+        dlgPhoto.classList.remove("show");
+      }
+
+      dlgText.textContent = full.slice(0, Math.floor(activeDialogue.charIdx));
+      updateSmartButton(null);
+    }
+
+    function advanceDialogue() {
+      if (!activeDialogue) return;
+      const { npc, lineIdx } = activeDialogue;
+      const full = npc.lines[lineIdx];
+
+      if (!activeDialogue.doneTyping) {
+        activeDialogue.charIdx = full.length;
+        activeDialogue.doneTyping = true;
+        renderDialogueFrame();
+        return;
+      }
+
+      if (lineIdx < npc.lines.length - 1) {
+        playBlip(620, 0.04, "triangle", 0.05);
+        activeDialogue.lineIdx++;
+        activeDialogue.charIdx = 0;
+        activeDialogue.doneTyping = false;
+        dialogueBox.scrollTop = 0;
+        renderDialogueFrame();
+      } else {
+        playBlip(780, 0.06, "triangle", 0.05);
+        if (npc.mainQuest) finishedMain.add(currentSchedule);
+
+        let afterMsg = SCHEDULES[currentSchedule].introMsg;
+        if (npc.id === "guru_musik") {
+          afterMsg = "jam musik selesai. lu bisa ngobrol sama temen dulu atau langsung lanjut ke jam biologi.";
+        } else if (npc.id === "guru_bio") {
+          afterMsg = "jam biologi selesai. waktunya istirahat, yuk ke kantin!";
+        } else if (npc.id === "aren") {
+          afterMsg = "ngobrol sama abang selesai. lu masih bebas keliling kantin ngobrol sama ibu kantin atau temen lain.";
+        }
+        setIdleBox(afterMsg, finishedMain.has(currentSchedule));
+      }
+    }
+
+    function findNearestNpc() {
+      const npcs = SCHEDULES[currentSchedule].npcs;
+      let best = null;
+      let bestD = Infinity;
+      for (let i = 0; i < npcs.length; i++) {
+        const n = npcs[i];
+        const maxD = n.talkRange || 40;
+        const d = Math.hypot(player.x - n.x, player.y - n.y);
+        if (d < maxD && d < bestD) {
+          bestD = d;
+          best = n;
+        }
+      }
+      return best;
+    }
+
+    function triggerSmartAction() {
+      if (activeDialogue) {
+        advanceDialogue();
+        return;
+      }
+      const near = findNearestNpc();
+      if (near) {
+        const dx = near.x - player.x;
+        const dy = near.y - player.y;
+        if (Math.abs(dx) > Math.abs(dy)) player.dir = dx > 0 ? "right" : "left";
+        else player.dir = dy > 0 ? "down" : "up";
+        openDialogue(near);
+      } else {
+        playBlip(340, 0.04, "sine", 0.03);
+      }
+    }
+
+    function collides(nx, ny) {
+      const solids = SCHEDULES[currentSchedule].map === "canteen" ? CANTEEN_SOLIDS : CLASSROOM_SOLIDS;
+      const hw = player.w / 2;
+      const hh = player.h / 2;
+      const px1 = nx - hw, py1 = ny - hh, px2 = nx + hw, py2 = ny + hh;
+
+      for (let i = 0; i < solids.length; i++) {
+        const r = solids[i];
+        if (px1 < r.x + r.w && px2 > r.x && py1 < r.y + r.h && py2 > r.y) return true;
+      }
+      const npcs = SCHEDULES[currentSchedule].npcs;
+      for (let i = 0; i < npcs.length; i++) {
+        const n = npcs[i];
+        if (Math.abs(nx - n.x) < 12 && Math.abs(ny - n.y) < 10) return true;
+      }
+      return false;
+    }
+
+    // =========================================================================
+    // 7. INPUT & BUTTON LISTENERS
+    // =========================================================================
+    const phoneScreen = document.getElementById("phoneScreen");
+    const phoneShell = document.getElementById("phoneShell");
+    const passInput = document.getElementById("passInput");
+    const lockErr = document.getElementById("lockErr");
+
+    document.getElementById("lockForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const raw = passInput.value.trim().toLowerCase().replace(/^@/, "");
+      if (["meliorilsm", "melioriism", "meliorism", "beibei", "abei", "bei"].includes(raw)) {
+        playBlip(840, 0.08, "triangle", 0.06);
+        lockErr.style.color = "#a7f0be";
+        lockErr.textContent = "unlocked! otw ke kelas 2-A...";
+        setTimeout(() => {
+          phoneScreen.classList.add("hide");
+          gameStarted = true;
+          loadSchedule(0, true);
+          playLovefool();
+        }, 400);
+      } else {
+        playBlip(210, 0.1, "sawtooth", 0.04);
+        lockErr.style.color = "#ff9c8a";
+        lockErr.textContent = "salah nih, coba inget lagi username telegram lu.";
+        phoneShell.classList.remove("shake");
+        void phoneShell.offsetWidth;
+        phoneShell.classList.add("shake");
+      }
+    });
+
+    schedBtns.forEach((b) => {
+      b.addEventListener("click", () => {
+        playBlip(600);
+        loadSchedule(Number(b.dataset.sched), true);
+      });
+    });
+
+    inlineNextBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      loadSchedule((currentSchedule + 1) % SCHEDULES.length, true);
+    });
+
+    smartBtn.addEventListener("click", triggerSmartAction);
+    dialogueBox.addEventListener("click", () => {
+      if (activeDialogue) advanceDialogue();
+    });
+
+    // D-Pad
+    document.querySelectorAll(".d-btn").forEach((btn) => {
+      const d = btn.dataset.dir;
+      const setD = (val) => {
+        keys[d] = val;
+        if (val) player.targetWalk = null;
+        btn.classList.toggle("down", val);
+      };
+      btn.addEventListener("pointerdown", (e) => { e.preventDefault(); setD(true); });
+      btn.addEventListener("pointerup", () => setD(false));
+      btn.addEventListener("pointerleave", () => setD(false));
+      btn.addEventListener("pointercancel", () => setD(false));
+    });
+
+    // Keyboard
+    window.addEventListener("keydown", (e) => {
+      if (!gameStarted) return;
+      if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") { keys.up = true; player.targetWalk = null; }
+      if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") { keys.down = true; player.targetWalk = null; }
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") { keys.left = true; player.targetWalk = null; }
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") { keys.right = true; player.targetWalk = null; }
+      if (e.key === " " || e.key === "Enter" || e.key === "e" || e.key === "E") {
+        e.preventDefault();
+        triggerSmartAction();
+      }
+    });
+
+    window.addEventListener("keyup", (e) => {
+      if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") keys.up = false;
+      if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") keys.down = false;
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = false;
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = false;
+    });
+
+    // Tap directly on canvas
+    canvas.addEventListener("pointerdown", (e) => {
+      if (!gameStarted) return;
+      if (activeDialogue) {
+        advanceDialogue();
+        return;
+      }
+      const rect = canvas.getBoundingClientRect();
+      const gx = ((e.clientX - rect.left) / rect.width) * W;
+      const gy = ((e.clientY - rect.top) / rect.height) * H;
+
+      const npcs = SCHEDULES[currentSchedule].npcs;
+      for (let i = 0; i < npcs.length; i++) {
+        const n = npcs[i];
+        if (Math.hypot(gx - n.x, gy - (n.y - 10)) < 24) {
+          const range = n.talkRange || 40;
+          if (Math.hypot(player.x - n.x, player.y - n.y) < range) {
+            openDialogue(n);
+          } else {
+            const tx = n.standTarget ? n.standTarget.x : n.x;
+            const ty = n.standTarget ? n.standTarget.y : n.y + 18;
+            player.targetWalk = { x: tx, y: ty, talkNpc: n };
+          }
+          return;
+        }
+      }
+      player.targetWalk = { x: gx, y: gy, talkNpc: null };
+    });
+
+    const stageWrap = document.getElementById("stageWrap");
+    function fitCanvas() {
+      const availW = Math.max(220, stageWrap.clientWidth - 20);
+      const availH = Math.max(150, stageWrap.clientHeight - 20);
+      const scale = Math.min(availW / W, availH / H);
+      canvas.style.width = Math.floor(W * scale) + "px";
+      canvas.style.height = Math.floor(H * scale) + "px";
+    }
+    window.addEventListener("resize", fitCanvas);
+    if (window.ResizeObserver) {
+      new ResizeObserver(fitCanvas).observe(stageWrap);
+    }
+    fitCanvas();
+
+    // =========================================================================
+    // 8. MAIN PIXEL RENDER LOOP
+    // =========================================================================
+    function drawFloatingBubble(x, y, text, styleType, elapsed) {
+      const bob = Math.round(Math.sin(elapsed * 4.0) * 1.2);
+      const bx = Math.round(x);
+      const by = Math.round(y + bob);
+      const bw = Math.max(20, Math.round(text.length * 5.2) + 8);
+      const bh = 12;
+
+      const bgCol = styleType === "aren" ? "#34786c" : styleType === "active" ? "#ffe49c" : "#f4e8d4";
+      const fgCol = styleType === "aren" ? "#fffaf0" : "#1c120d";
+
+      ctx.fillStyle = bgCol;
+      ctx.fillRect(bx - Math.floor(bw / 2), by - bh, bw, bh);
+      ctx.strokeStyle = "#1c120d";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(bx - Math.floor(bw / 2) + 0.5, by - bh + 0.5, bw - 1, bh - 1);
+
+      ctx.fillStyle = bgCol;
+      ctx.fillRect(bx - 2, by - 1, 4, 3);
+      ctx.fillStyle = "#1c120d";
+      ctx.fillRect(bx - 2, by + 2, 4, 1);
+
+      ctx.fillStyle = fgCol;
+      ctx.font = "bold 7px monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, bx, by - bh / 2 + 0.5);
+    }
+
+    let lastTime = performance.now();
+    let lastNearId = "";
+    roomCache[0] = buildRoomCanvas(0);
+
+    function loop(now) {
+      requestAnimationFrame(loop);
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+      const elapsed = now * 0.001;
+
+      if (activeDialogue && !activeDialogue.doneTyping) {
+        const full = activeDialogue.npc.lines[activeDialogue.lineIdx];
+        activeDialogue.charIdx += dt * 46;
+        if (activeDialogue.charIdx >= full.length) {
+          activeDialogue.charIdx = full.length;
+          activeDialogue.doneTyping = true;
+        }
+        renderDialogueFrame();
+      }
+
+      if (gameStarted && !activeDialogue) {
+        let vx = 0, vy = 0;
+        if (keys.up) vy -= 1;
+        if (keys.down) vy += 1;
+        if (keys.left) vx -= 1;
+        if (keys.right) vx += 1;
+
+        if (vx === 0 && vy === 0 && player.targetWalk) {
+          const dx = player.targetWalk.x - player.x;
+          const dy = player.targetWalk.y - player.y;
+          const dist = Math.hypot(dx, dy);
+          if (player.targetWalk.talkNpc) {
+            const tn = player.targetWalk.talkNpc;
+            const range = tn.talkRange || 40;
+            if (Math.hypot(tn.x - player.x, tn.y - player.y) < range) {
+              player.targetWalk = null;
+              openDialogue(tn);
+            }
+          }
+          if (player.targetWalk) {
+            if (dist < 4) player.targetWalk = null;
+            else { vx = dx / dist; vy = dy / dist; }
+          }
+        }
+
+        const len = Math.hypot(vx, vy);
+        if (len > 0.01) {
+          player.moving = true;
+          vx = (vx / len) * player.speed * dt;
+          vy = (vy / len) * player.speed * dt;
+
+          if (Math.abs(vx) > Math.abs(vy)) player.dir = vx > 0 ? "right" : "left";
+          else player.dir = vy > 0 ? "down" : "up";
+
+          let moved = false;
+          if (!collides(player.x + vx, player.y)) { player.x += vx; moved = true; }
+          if (!collides(player.x, player.y + vy)) { player.y += vy; moved = true; }
+          if (!moved && player.targetWalk) player.targetWalk = null;
+          player.walkTimer += dt * 7.5;
+        } else {
+          player.moving = false;
+          player.walkTimer = 0;
+        }
+      } else {
+        player.moving = false;
+      }
+
+      const nearest = findNearestNpc();
+      const nearId = nearest ? nearest.id : "";
+      if (!activeDialogue && nearId !== lastNearId) {
+        lastNearId = nearId;
+        updateSmartButton(nearest);
+      }
+
+      const bg = roomCache[currentSchedule] || roomCache[0];
+      ctx.drawImage(bg, 0, 0);
+
+      const sch = SCHEDULES[currentSchedule];
+      const drawables = [];
+
+      sch.npcs.forEach((n) => {
+        drawables.push({
+          y: n.y,
+          draw: () => {
+            const sp = npcSprites[n.sprite];
+            const bob = Math.sin(elapsed * 2.5 + n.x) > 0.6 ? -1 : 0;
+            ctx.fillStyle = "rgba(25, 14, 9, 0.34)";
+            ctx.fillRect(Math.round(n.x - 6), Math.round(n.y - 2), 12, 4);
+            ctx.drawImage(sp, Math.round(n.x - sp.width / 2), Math.round(n.y - sp.height + 2 + bob));
+
+            if (n.id === "ibu_kantin") {
+              drawPixelRect(ctx, 94, 58, 130, 7, "#9c673f", "#1c120d");
+              ctx.fillStyle = "#bf8252"; ctx.fillRect(96, 59, 126, 2);
+              drawPixelRect(ctx, 108, 59, 18, 5, "#f4e8d4", "#21140d");
+              drawPixelRect(ctx, 192, 58, 14, 6, "#d99543", "#21140d");
+            }
+
+            const isTalking = activeDialogue && activeDialogue.npc.id === n.id;
+            const isNear = nearest && nearest.id === n.id;
+            const bText = isTalking ? "..." : n.isAren ? "ABANG" : isNear ? "CHAT" : n.badge;
+            const bStyle = n.isAren ? "aren" : (isTalking || isNear) ? "active" : "normal";
+            drawFloatingBubble(n.x, n.y - sp.height - 2, bText, bStyle, elapsed + n.x);
+          }
+        });
+      });
+
+      drawables.push({
+        y: player.y,
+        draw: () => {
+          const frames = playerSprites[player.dir];
+          const fIdx = player.moving ? (Math.floor(player.walkTimer) % 4) : 0;
+          const sp = frames[fIdx];
+          ctx.fillStyle = "rgba(25, 14, 9, 0.38)";
+          ctx.fillRect(Math.round(player.x - 6), Math.round(player.y - 2), 12, 4);
+          ctx.drawImage(sp, Math.round(player.x - sp.width / 2), Math.round(player.y - sp.height + 2));
+        }
+      });
+
+      drawables.sort((a, b) => a.y - b.y);
+      for (let i = 0; i < drawables.length; i++) drawables[i].draw();
+
+      ctx.fillStyle = "rgba(255, 244, 206, 0.52)";
+      for (let m = 0; m < 10; m++) {
+        const mx = 22 + ((m * 19 + elapsed * 4) % 72);
+        const my = 66 + ((m * 29 + Math.sin(elapsed + m) * 8) % 126);
+        ctx.fillRect(Math.round(mx), Math.round(my), 1, 1);
+      }
+    }
+
+    setTimeout(() => passInput.focus(), 200);
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
